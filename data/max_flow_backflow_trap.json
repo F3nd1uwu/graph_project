@@ -1,0 +1,83 @@
+{
+  "description": "Ловушка для max-flow: первый путь может быть неудачным, нужен возврат по обратному ребру в остаточной сети.",
+  "source": "S",
+  "sink": "T",
+  "expected_max_flow": 2,
+  "directed": true,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "S",
+      "data": {
+        "name": "Источник"
+      }
+    },
+    {
+      "id": "A",
+      "data": {
+        "name": "Верхний промежуточный узел"
+      }
+    },
+    {
+      "id": "B",
+      "data": {
+        "name": "Узел-ловушка"
+      }
+    },
+    {
+      "id": "C",
+      "data": {
+        "name": "Нижний промежуточный узел"
+      }
+    },
+    {
+      "id": "D",
+      "data": {
+        "name": "Альтернативный выход к стоку"
+      }
+    },
+    {
+      "id": "T",
+      "data": {
+        "name": "Сток"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "S",
+      "to": "A",
+      "weight": 1
+    },
+    {
+      "from": "S",
+      "to": "C",
+      "weight": 1
+    },
+    {
+      "from": "A",
+      "to": "B",
+      "weight": 1
+    },
+    {
+      "from": "A",
+      "to": "D",
+      "weight": 1
+    },
+    {
+      "from": "C",
+      "to": "B",
+      "weight": 1
+    },
+    {
+      "from": "B",
+      "to": "T",
+      "weight": 1
+    },
+    {
+      "from": "D",
+      "to": "T",
+      "weight": 1
+    }
+  ]
+}

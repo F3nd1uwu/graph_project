@@ -1,0 +1,1117 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm,bindingoffset=0mm}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\emergencystretch=3em
+\pretocmd{\section}{\clearpage}{}{}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\fontsize{12pt}{12pt}\selectfont,
+  keywordstyle=\color{black},
+  commentstyle=\color{black},
+  stringstyle=\color{black},
+  numbers=none,
+  frame=none,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  showstringspaces=false
+}
+\BeforeBeginEnvironment{lstlisting}{\singlespacing}
+\AfterEndEnvironment{lstlisting}{\onehalfspacing}
+
+\begin{document}
+\justifying
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\textbf{МИНОБРНАУКИ РОССИИ}\\
+Федеральное государственное бюджетное образовательное учреждение\\
+высшего образования\\
+«САРАТОВСКИЙ НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ\\
+ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ\\
+ИМЕНИ Н.\,Г. ЧЕРНЫШЕВСКОГО»
+\end{center}
+
+\vspace{1em}
+\begin{flushright}
+УТВЕРЖДАЮ\\
+Зав.кафедрой,\\
+доцент, к. ф.-м. н.\\
+М.\,В. Огнева
+\end{flushright}
+
+\vspace{2em}
+\begin{center}
+\textbf{\LARGE ОТЧЕТ О ПРАКТИКЕ}
+\end{center}
+
+\vspace{1.5em}
+\noindent
+студента 3 курса 341 группы\\
+факультета КНиИТ\\
+Ясакова Дмитрия Константиновича\\
+вид практики: проектная практика (учебная, рассредоточенная)\\
+кафедра: информатики и программирования\\
+курс: 3\\
+семестр: 6\\
+продолжительность: 16 нед., с 05.02.2026 г. по 31.05.2026 г.\\
+Руководитель практики от университета,\\
+к.п.н. А.\,А. Казачкова
+
+\vfill
+\begin{center}
+Саратов 2026
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\clearpage
+\begin{center}
+\textbf{\LARGE Введение}
+\end{center}
+\addcontentsline{toc}{section}{Введение}
+
+Теория графов является одной из базовых дисциплин в подготовке специалистов по
+информатике, поскольку значительная часть прикладных задач естественным образом
+сводится к анализу вершин и связей между ними. К таким задачам относятся маршрутизация,
+планирование, анализ сетевых структур, поиск оптимальных путей, обработка зависимостей
+и моделирование потоковых процессов. В рамках учебной практики была поставлена задача
+создать программный комплекс, который объединяет реализацию структур данных графа,
+набор классических алгоритмов и удобные интерфейсы для экспериментальной проверки.
+
+Ключевым требованием к проекту являлось использование единой алгоритмической основы
+для разных режимов работы. По этой причине в центре решения находится класс
+\texttt{Graph}, а консольный и графический интерфейсы выступают как разные способы
+взаимодействия с одинаковой логикой. Такой подход обеспечивает корректность
+сопоставления результатов: вычисления, полученные в консоли и в веб-интерфейсе,
+совпадают при одинаковых входных данных.
+
+Дополнительной целью отчета является демонстрация воспроизводимости результатов.
+Для этого используются заранее подготовленные файлы в каталоге \texttt{data/}, а также
+иллюстрации, сгенерированные на основе фактического состояния проекта. Отчет содержит
+формализацию постановок задач, описание примененных методов, фрагменты кода и
+интерпретацию полученных результатов в академическом формате.
+
+\section{Минимальные требования для класса Graph}
+
+\textbf{Условие задания.}
+Для решения всех задач курса необходимо создать класс (или иерархию классов),
+содержащий:
+\begin{enumerate}
+  \item структуру для хранения списка смежности графа (не работать с графом через
+  матрицы смежности; при необходимости реализовать метод, создающий список рёбер
+  на основе списка смежности);
+  \item не менее трёх конструкторов: по умолчанию (пустой граф), из файла,
+  конструктор-копию, а также специфические конструкторы для тестирования;
+  \item методы добавления и удаления вершин и рёбер (дуг), вывода списка смежности
+  в файл (в том числе в формате, пригодном для чтения конструктором);
+  при некорректных операциях сообщать об ошибках;
+  \item поддержку ориентированных и неориентированных графов, возможность меток
+  и/или весов для дуг; поддержка мультиграфа не требуется;
+  \item минималистичный консольный интерфейс пользователя (отдельно от реализации),
+  позволяющий добавлять и удалять вершины и рёбра и просматривать список смежности;
+  \item не менее четырёх входных файлов с разными типами графов
+  (ориентированность и взвешенность), по 7--10 вершин, включая петли и изолированные вершины.
+\end{enumerate}
+
+В проекте реализован единый класс \texttt{Graph}, который собран из базового класса и примесей:
+\texttt{GraphBase}, \texttt{GraphIOMixin}, \texttt{GraphAlgorithmsMixin}, \texttt{GraphClassificationMixin}.
+Такое разбиение позволило не смешивать операции CRUD, ввод/вывод и алгоритмическую часть.
+
+\subsection*{Ключевые элементы реализации}
+\begin{itemize}
+  \item Хранение графа через список смежности: \texttt{adj\_list: Dict[Any, Dict[Any, float]]}.
+  \item Поддержка ориентированных и неориентированных графов, а также весов ребер.
+  \item Конструкторы: по умолчанию, из файла (\texttt{from\_file}), копия (\texttt{copy}), из списка ребер (\texttt{from\_edges}).
+  \item Методы добавления и удаления вершин/ребер с защитой от некорректных операций.
+  \item Экспорт в форматы \texttt{json}, \texttt{edge\_list}, \texttt{adj\_list}.
+\end{itemize}
+
+\begin{lstlisting}
+def add_vertex(self, vertex_id: Any, **data) -> bool:
+    if vertex_id in self.adj_list:
+        return False
+    self.adj_list[vertex_id] = {}
+    self.vertex_data[vertex_id] = data
+    return True
+
+def remove_vertex(self, vertex_id: Any) -> bool:
+    if vertex_id not in self.adj_list:
+        return False
+    for v in list(self.adj_list.keys()):
+        if vertex_id in self.adj_list[v]:
+            del self.adj_list[v][vertex_id]
+    del self.adj_list[vertex_id]
+    if vertex_id in self.vertex_data:
+        del self.vertex_data[vertex_id]
+    return True
+
+def add_edge(self, u: Any, v: Any, weight: float = 1.0) -> bool:
+    if u not in self.adj_list or v not in self.adj_list:
+        return False
+    if v in self.adj_list[u]:
+        return False
+    if not self.weighted:
+        weight = 1.0
+    self.adj_list[u][v] = weight
+    if not self.directed and u != v:
+        self.adj_list[v][u] = weight
+    return True
+
+def remove_edge(self, u: Any, v: Any) -> bool:
+    if u not in self.adj_list or v not in self.adj_list[u]:
+        return False
+    del self.adj_list[u][v]
+    if not self.directed and u != v and u in self.adj_list.get(v, {}):
+        del self.adj_list[v][u]
+    return True
+\end{lstlisting}
+
+\textbf{Принцип работы реализации.}
+Базовая реализация класса графа организована как набор атомарных операций изменения
+структуры данных, каждая из которых сначала проверяет корректность входных условий,
+а затем выполняет изменение в списке смежности и связанных структурах.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Проверяется существование вершины или ребра, с которым выполняется операция.
+  \item Для операции добавления контролируется отсутствие дубликатов.
+  \item Для операции удаления проверяется допустимость удаления и наличие объекта.
+  \item При неориентированном режиме зеркальные связи обновляются симметрично.
+  \item После успешного изменения возвращается подтверждающее логическое значение.
+\end{enumerate}
+
+\section{Список смежности Ia, вариант 18}
+
+\textbf{условие раздела.}
+Номера задач выдаются преподавателем на паре.
+
+\textbf{Назначенный вариант 18.}
+Определить, существует ли вершина, в которую есть дуга из вершины $u$, но нет из $v$.
+Вывести такую вершину.
+
+В проекте для этого используется метод \texttt{find\_unique\_neighbor(u, v)}.
+Логика: берется разность множеств исходящих соседей
+\[
+N^+(u)\setminus N^+(v).
+\]
+Если разность непуста, возвращается любая вершина из этого множества.
+
+Пример на \texttt{data/test2\_directed\_unweighted.json}: для $u=2$, $v=1$
+\[
+N^+(2)=\{4\},\quad N^+(1)=\{2,3\},\quad N^+(2)\setminus N^+(1)=\{4\}.
+\]
+Следовательно, искомая вершина существует: $x=4$.
+
+\begin{lstlisting}
+def find_unique_neighbor(self, u: Any, v: Any) -> Optional[Any]:
+    if u not in self.adj_list: return None
+    neighbors_v = set(self.adj_list[v].keys()) if v in self.adj_list else set()
+    unique_to_u = set(self.adj_list[u].keys()) - neighbors_v
+    return list(unique_to_u)[0] if unique_to_u else None
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ia_tasks_graph.png}
+  \caption{Граф для задач раздела Ia}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Решение основано на сравнении множеств исходящих соседей двух заданных вершин.
+Искомая вершина принадлежит множеству соседей первой вершины и не принадлежит
+множеству соседей второй вершины.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Формируется множество исходящих соседей вершины $u$.
+  \item Формируется множество исходящих соседей вершины $v$.
+  \item Вычисляется разность множеств $N^+(u)\setminus N^+(v)$.
+  \item Если разность непуста, выбирается и возвращается одна вершина из результата.
+  \item Если разность пуста, возвращается отсутствие решения.
+\end{enumerate}
+
+\section{Список смежности Ia, вариант 10}
+
+\textbf{Условие раздела.}
+Номера задач выдаются преподавателем на паре.
+
+\textbf{Назначенный вариант 10.}
+Вывести те вершины, полустепень захода которых меньше, чем у заданной вершины.
+
+В проекте для этого используется метод \texttt{find\_vertices\_with\_less\_in\_degree}, который опирается на
+\texttt{get\_in\_degree}. Для примера взят файл \texttt{data/test2\_directed\_unweighted.json}, эталонная вершина $v=5$.
+
+\[
+\deg^-(5)=2,\quad
+\{x \mid \deg^-(x) < \deg^-(5)\} = \{1,2,3,4,6,7,8\}
+\]
+
+\begin{lstlisting}
+def find_vertices_with_less_in_degree(self, target_v: Any) -> List[Tuple[Any, int]]:
+    if target_v not in self.adj_list: return []
+    target_degree = self.get_in_degree(target_v)
+    return [(v, self.get_in_degree(v)) for v in self.adj_list if v != target_v and self.get_in_degree(v) < target_degree]
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ia10_in_degree.png}
+  \caption{Пример для Ia-10: эталонная вершина $v=5$ и вершины с меньшей полустепенью захода}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Алгоритм сравнивает полустепень захода каждой вершины с полустепенью захода
+заданной эталонной вершины и отбирает только те вершины, у которых значение меньше.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Проверяется наличие эталонной вершины в графе.
+  \item Вычисляется полустепень захода эталонной вершины.
+  \item Для каждой вершины графа вычисляется ее полустепень захода.
+  \item Выполняется сравнение с эталонным значением.
+  \item В итоговый список включаются вершины, удовлетворяющие неравенству.
+\end{enumerate}
+
+\section{Список смежности Iб, вариант 17}
+
+\textbf{Условие раздела.}
+Номер задания выдается преподавателем на занятии.
+
+\textbf{Назначенный вариант 17.}
+Выяснить, совпадают ли два заданных графа.
+
+В проекте сравнение реализовано методом \texttt{equals(other)}: проверяются тип графа
+(ориентированность/взвешенность), множества вершин, множества ребер и, если граф взвешенный,
+значения весов.
+
+Демонстрация:
+\begin{itemize}
+  \item \texttt{tree1.json} и его копия (\texttt{Graph.copy}) --- графы совпадают;
+  \item \texttt{tree1.json} и \texttt{forest2.json} --- графы не совпадают.
+\end{itemize}
+
+Таким образом, задача Iб-17 решена через структурное сравнение двух объектов \texttt{Graph}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ib17_tree1.png}
+  \caption{Первый граф для сравнения (tree1.json)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ib17_forest2.png}
+  \caption{Второй граф для сравнения (forest2.json)}
+\end{figure}
+
+\begin{lstlisting}
+def equals(self, other: 'GraphBase') -> bool:
+    if not isinstance(other, GraphBase) or self.directed != other.directed or self.weighted != other.weighted:
+        return False
+    if set(self.adj_list.keys()) != set(other.adj_list.keys()):
+        return False
+    for v in self.adj_list:
+        self_neighbors = self.adj_list[v]
+        other_neighbors = other.adj_list.get(v, {})
+        if set(self_neighbors.keys()) != set(other_neighbors.keys()):
+            return False
+        if self.weighted:
+            for neighbor, weight in self_neighbors.items():
+                if abs(weight - other_neighbors[neighbor]) > 1e-10:
+                    return False
+    return True
+\end{lstlisting}
+
+\textbf{Принцип работы алгоритма.}
+Сравнение выполняется по структуре графа и его параметрам: тип графа, множество вершин,
+множество ребер, а для взвешенного графа дополнительно сравниваются значения весов.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Сравниваются признаки ориентированности и взвешенности.
+  \item Сравниваются множества вершин двух графов.
+  \item Для каждой вершины сравниваются множества соседей.
+  \item Для взвешенного режима сравниваются веса соответствующих ребер.
+  \item Если все проверки пройдены, графы считаются эквивалентными.
+\end{enumerate}
+
+\section{Обходы графа II, вариант 18}
+
+\textbf{условие раздела.}
+Номер выдает преподаватель на занятии. Решите одно задание этого раздела с помощью
+обхода в глубину, а другое обходом в ширину. Подготовьте графы для демонстрации
+как в файле, так и на бумаге.
+
+\textbf{Назначенный вариант 18.}
+Проверить, является ли граф деревом, или лесом, или не является ни тем, ни другим.
+
+В проекте это делает метод \texttt{classify\_graph}. Для проверки использованы три файла:
+\begin{itemize}
+  \item \texttt{tree1.json} классифицируется как \texttt{tree};
+  \item \texttt{forest2.json} классифицируется как \texttt{forest};
+  \item \texttt{other3.json} классифицируется как \texttt{other}.
+\end{itemize}
+
+\begin{lstlisting}
+def classify_graph(self) -> str:
+    v_count = len(self.adj_list)
+    e_count = len(self.get_edge_list())
+
+    if e_count >= v_count:
+        return "other"
+
+    if self.is_tree():
+        return "tree"
+
+    if self.is_forest():
+        return "forest"
+
+    return "other"
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ii18_tree.png}
+  \caption{Пример классификации: дерево (tree1)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ii18_forest.png}
+  \caption{Пример классификации: лес (forest2)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ii18_other.png}
+  \caption{Пример классификации: другой тип графа (other3)}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Классификация проводится по последовательной проверке признаков дерева и леса.
+Если признаки не выполняются, граф относится к общему классу прочих графов.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Вычисляются количества вершин и ребер.
+  \item Проверяется условие дерева: структурное соотношение и связность.
+  \item При невыполнении условия дерева проверяется условие леса: ацикличность.
+  \item Если ни одно из условий не выполнено, граф классифицируется как иной тип.
+  \item Возвращается строковый маркер класса графа.
+\end{enumerate}
+
+\section{Обходы графа II, вариант 35}
+
+\textbf{условие раздела.}
+Номер выдает преподаватель на занятии. Решите одно задание этого раздела с помощью
+обхода в глубину, а другое обходом в ширину. Подготовьте графы для демонстрации
+как в файле, так и на бумаге.
+
+\textbf{Назначенный вариант 35.}
+Найти вершины, достижимые от заданной не более чем за $k$ рёбер.
+
+В реализации используется \texttt{find\_vertices\_by\_path\_length} (BFS с ранней остановкой).
+На графе \texttt{data/6.json} при старте из вершины $A$ и $k=2$ получены расстояния:
+\[
+d(A)=0,\ d(B)=1,\ d(C)=1,\ d(D)=2,\ d(E)=2
+\]
+В ответ входят вершины \{A, B, C, D, E\}.
+
+\begin{lstlisting}
+def find_vertices_by_path_length(self, start_node: Any, max_k: int) -> dict:
+    if start_node not in self.adj_list:
+        return {}
+
+    distances = {start_node: 0}
+    queue = [(start_node, 0)]
+    head = 0
+
+    while head < len(queue):
+        current_node, current_dist = queue[head]
+        head += 1
+
+        # УСЛОВИЕ СТОПА: если достигли лимита, не лезем к соседям
+        if current_dist >= max_k:
+            continue
+
+        neighbors = self.adj_list[current_node]
+        for neighbor in neighbors:
+            if neighbor not in distances:
+                distances[neighbor] = current_dist + 1
+                queue.append((neighbor, current_dist + 1))
+
+    return distances
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ii35_bfs.png}
+  \caption{Подсвечены вершины, достижимые от A в пределах $k=2$}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+В основе решения лежит обход графа в ширину. Алгоритм расширяет фронт достижимых
+вершин по слоям и фиксирует минимальное число ребер от стартовой вершины до каждой
+достижимой вершины. Дополнительно используется ограничение по глубине, равное $k$.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item В таблицу расстояний заносится стартовая вершина с расстоянием 0.
+  \item Из очереди последовательно извлекаются вершины текущего фронта.
+  \item Для каждой извлеченной вершины проверяются соседние вершины.
+  \item Если соседняя вершина встречена впервые и текущая глубина меньше $k$,
+  она добавляется в очередь с расстоянием на единицу больше.
+  \item По завершении обхода возвращается словарь расстояний до всех найденных вершин.
+\end{enumerate}
+
+\section{Каркас III, вариант К (алгоритм Краскала)}
+
+\textbf{Условие задания .}
+Дан взвешенный неориентированный граф из $N$ вершин и $M$ рёбер. Требуется найти
+в нём каркас минимального веса. Алгоритм, который необходимо реализовать для решения
+задачи (Прима или Краскала), выдает преподаватель. Ответ присылать в виде
+заархивированного проекта, проверенного преподавателем на занятии.
+
+\textbf{Назначенный вариант: алгоритм К (Краскала).}
+В проекте он реализован методом
+\texttt{find\_mst\_kruskal}.
+
+Для файла \texttt{data/kraskal.json} получен минимальный остов:
+\[
+\{(E,F,1),(A,C,2),(C,D,3),(A,B,4),(D,E,7)\},\quad W=17
+\]
+
+\begin{lstlisting}
+def find_mst_kruskal(self):
+    """
+    Находит минимальное остовное дерево (MST) алгоритмом Краскала.
+    Возвращает: ((list_of_edges, total_weight), error_message)
+    """
+    if self.directed:
+        return None, "Алгоритм Краскала предназначен только для неориентированных графов."
+    if not self.weighted:
+        return None, "Алгоритм Краскала предназначен только для взвешенных графов."
+
+    edges = self.get_edge_list()
+    if not edges:
+        return None, "В графе нет ребер для построения остова."
+    edges.sort(key=lambda x: x[2])
+
+    vertices = list(self.adj_list.keys())
+    parent = {v: v for v in vertices}
+    rank = {v: 0 for v in vertices}
+
+    def find(v):
+        if parent[v] == v:
+            return v
+        parent[v] = find(parent[v])
+        return parent[v]
+
+    def union(root1, root2):
+        if rank[root1] > rank[root2]:
+            parent[root2] = root1
+        else:
+            parent[root1] = root2
+            if rank[root1] == rank[root2]:
+                rank[root2] += 1
+
+    mst = []
+    total_weight = 0
+    for u, v, weight in edges:
+        root_u = find(u)
+        root_v = find(v)
+        if root_u != root_v:
+            union(root_u, root_v)
+            mst.append((u, v, weight))
+            total_weight += weight
+    return (mst, total_weight), None
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/iii_kruskal_source.png}
+  \caption{Исходный граф для задачи на минимальный остов}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/iii_kruskal_mst.png}
+  \caption{Ребра минимального остова, найденного алгоритмом Краскала}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Алгоритм Краскала строит остов, последовательно добавляя ребра в порядке возрастания
+веса и не допуская появления циклов. Для контроля принадлежности вершин компонентам
+связности применяется структура непересекающихся множеств.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Формируется список ребер и сортируется по неубыванию веса.
+  \item Каждая вершина изначально считается отдельной компонентой.
+  \item Для очередного ребра определяется корневая компонента обеих его вершин.
+  \item Если компоненты различны, ребро включается в остов, а компоненты объединяются.
+  \item Если компоненты совпадают, ребро пропускается как образующее цикл.
+  \item После обработки ребер возвращаются список ребер остова и суммарный вес.
+\end{enumerate}
+
+\section{Веса IVa, вариант 1}
+
+\textbf{условие раздела.}
+В графе нет рёбер отрицательного веса. Номер задания выдается преподавателем
+на занятии; алгоритм (Дейкстры, Беллмана-Форда или Флойда) выбирается так,
+чтобы не было повторений (для каждой из трёх задач этого раздела свой алгоритм).
+
+\textbf{Назначенный вариант 1.}
+Определить, существует ли путь длиной не более $L$ между двумя заданными вершинами графа.
+
+Для графа без отрицательных весов (\texttt{data/test4\_directed\_weighted.json}) применен Дейкстра
+(\texttt{find\_shortest\_path\_dijkstra}). Для пары $(S,T)$:
+кратчайшее расстояние равно 6, маршрут проходит через вершины S, B, D, T.
+Следовательно, при $L=5$ ответ \textbf{нет}, при $L=6$ ответ \textbf{да}.
+
+\begin{lstlisting}
+def find_shortest_path_dijkstra(self, start_node: Any, target_node: Any) -> Tuple[Optional[dict], str]:
+    if start_node not in self.adj_list or target_node not in self.adj_list:
+        return None, "Одна или обе вершины отсутствуют в графе."
+    if self.weighted:
+        for u in self.adj_list:
+            for v, weight in self.adj_list[u].items():
+                if weight < 0:
+                    return None, "Ошибка: Дейкстра не работает с отрицательными весами."
+    else:
+        return None, "Ошибка: Дейкстра не работает с невзвешенными графами."
+
+    distances = {vertex: float('inf') for vertex in self.adj_list}
+    distances[start_node] = 0
+    previous = {vertex: None for vertex in self.adj_list}
+    pq = [(0.0, start_node)]
+
+    while pq:
+        current_dist, u = heapq.heappop(pq)
+        if current_dist > distances[u]:
+            continue
+        if u == target_node:
+            break
+        for v, weight in self.adj_list[u].items():
+            edge_weight = weight if self.weighted else 1.0
+            new_dist = current_dist + edge_weight
+            if new_dist < distances[v]:
+                distances[v] = new_dist
+                previous[v] = u
+                heapq.heappush(pq, (new_dist, v))
+
+    if distances[target_node] == float('inf'):
+        return None, f"Путь между {start_node} и {target_node} не существует."
+
+    path = []
+    current = target_node
+    while current is not None:
+        path.append(current)
+        current = previous[current]
+    path.reverse()
+
+    return {'distance': distances[target_node], 'path': path}, ""
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/iva_dijkstra.png}
+  \caption{Кратчайший путь для проверки условия $d(S,T)\le L$}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Алгоритм Дейкстры вычисляет кратчайшие расстояния от выбранной вершины до остальных
+вершин графа при условии неотрицательных весов ребер. На каждом шаге фиксируется
+вершина с минимальной текущей оценкой расстояния.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Для всех вершин задаются начальные расстояния, для источника задается 0.
+  \item Источник помещается в приоритетную очередь.
+  \item Из очереди извлекается вершина с минимальным расстоянием.
+  \item Для всех исходящих ребер выполняется релаксация расстояний соседей.
+  \item При улучшении расстояния сосед повторно помещается в очередь.
+  \item После завершения обхода восстанавливается маршрут по массиву предшественников.
+\end{enumerate}
+
+\section{Веса IVb, вариант 7}
+
+\textbf{условие раздела.}
+В графе нет циклов отрицательного веса. Номер задания выдается преподавателем
+на занятии; алгоритм (Дейкстры, Беллмана-Форда, Флойда и т.д.) выбирается так,
+чтобы не было повторений (для каждой из трёх задач этого раздела свой алгоритм).
+
+\textbf{Назначенный вариант 7.}
+$N$-периферией для вершины называется множество вершин, расстояние от которых
+до заданной вершины больше $N$. Определить $N$-периферию для заданной вершины графа.
+
+Использован метод \texttt{find\_n\_periphery\_bellman\_ford}. Для \texttt{data/floyd\_bez\_otric.json}
+из вершины $A$:
+при $N=4$ получено множество \{D\}; при $N=5$ результат остается тем же.
+
+\begin{lstlisting}
+def find_n_periphery_bellman_ford(self, start_node: Any, n_threshold: float) -> Tuple[Optional[List[Any]], str]:
+    if start_node not in self.adj_list:
+        return None, "Стартовая вершина отсутствует в графе."
+
+    distances = {vertex: float('inf') for vertex in self.adj_list}
+    distances[start_node] = 0
+    vertices = list(self.adj_list.keys())
+    edges = []
+    for u in self.adj_list:
+        for v, weight in self.adj_list[u].items():
+            edges.append((u, v, weight if self.weighted else 1.0))
+
+    for _ in range(len(vertices) - 1):
+        changed = False
+        for u, v, weight in edges:
+            if distances[u] != float('inf') and distances[u] + weight < distances[v]:
+                distances[v] = distances[u] + weight
+                changed = True
+        if not changed:
+            break
+
+    for u, v, weight in edges:
+        if distances[u] != float('inf') and distances[u] + weight < distances[v]:
+            return None, "В графе обнаружен отрицательный цикл. Расстояния не определены."
+
+    periphery = [v for v, dist in distances.items() if dist > n_threshold]
+    return periphery, ""
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ivb_periphery.png}
+  \caption{Граф для вычисления $N$-периферии}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Для поиска N-периферии применяется алгоритм Беллмана-Форда от заданной вершины.
+После вычисления кратчайших расстояний в ответ включаются вершины, расстояние до
+которых превышает заданный порог $N$.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Инициализируются расстояния: для стартовой вершины 0, для остальных бесконечность.
+  \item Формируется список ребер графа.
+  \item Выполняется $|V|-1$ итераций релаксации всех ребер.
+  \item Если на некоторой итерации обновлений нет, цикл завершается досрочно.
+  \item Выполняется проверка на наличие отрицательного цикла.
+  \item Формируется ответ из вершин, для которых расстояние строго больше $N$.
+\end{enumerate}
+
+\section{Веса IVc, вариант 9}
+
+\textbf{условие раздела.}
+В графе могут быть циклы отрицательного веса. Номер задания выдается преподавателем
+на занятии; алгоритм (Дейкстры, Беллмана-Форда, Флойда и т.д.) выбирается так,
+чтобы не было повторений (для каждой из трёх задач этого раздела свой алгоритм).
+
+\textbf{Назначенный вариант 9.}
+Вывести длины кратчайших путей для всех пар вершин.
+
+Для файла \texttt{data/belman\_ford\_A5\_DEF.json} использован Флойд--Уоршелл
+(\texttt{find\_all\_pairs\_shortest\_paths\_floyd}), который строит матрицу кратчайших
+расстояний для всех пар вершин. Фрагмент результата:
+\[
+d(A,B)=-3,\ d(A,C)=2,\ d(A,D)=6,\ d(A,E)=7,\ d(C,D)=4,\ d(D,E)=1.
+\]
+Полная матрица выводится программой и отображается в графическом режиме
+в виде тепловой карты.
+
+\begin{lstlisting}
+def find_all_pairs_shortest_paths_floyd(self) -> Tuple[Optional[Dict[Any, Dict[Any, float]]], str]:
+    vertices = list(self.adj_list.keys())
+    dist = {u: {v: float('inf') for v in vertices} for u in vertices}
+    for v in vertices:
+        dist[v][v] = 0
+    for u in self.adj_list:
+        for v, weight in self.adj_list[u].items():
+            w = weight if self.weighted else 1.0
+            dist[u][v] = min(dist[u][v], w)
+    for k in vertices:
+        for i in vertices:
+            for j in vertices:
+                if dist[i][k] != float('inf') and dist[k][j] != float('inf'):
+                    if dist[i][k] + dist[k][j] < dist[i][j]:
+                        dist[i][j] = dist[i][k] + dist[k][j]
+    has_negative_cycle = False
+    for i in vertices:
+        for j in vertices:
+            for k in vertices:
+                if dist[k][k] < 0 and dist[i][k] != float('inf') and dist[k][j] != float('inf'):
+                    dist[i][j] = float('-inf')
+                    has_negative_cycle = True
+    message = "В графе обнаружены циклы отрицательного веса (-inf)." if has_negative_cycle else ""
+    return dist, message
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/ivc_vertices_to_target.png}
+  \caption{Граф для демонстрации результата Флойда--Уоршелла (IVc-9)}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Алгоритм Флойда-Уоршелла последовательно разрешает использовать каждую вершину
+как промежуточную и обновляет оценки кратчайших расстояний для всех пар вершин.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Инициализируется матрица расстояний по вершинам и ребрам графа.
+  \item Для каждой промежуточной вершины выполняется обновление всех пар расстояний.
+  \item После завершения тройного цикла проверяются вершины, входящие в отрицательные циклы.
+  \item Для пар, достижимых через отрицательные циклы, расстояния помечаются как минус бесконечность.
+  \item Возвращается полная матрица длин кратчайших путей для всех пар вершин.
+\end{enumerate}
+
+\section{Максимальный поток V}
+
+\textbf{Условие задания .}
+Решить задачу на нахождение максимального потока любым алгоритмом.
+Подготовить примеры, демонстрирующие работу алгоритма в разных случаях.
+Ответ присылать в виде заархивированного проекта, проверенного преподавателем на занятии.
+
+Алгоритм Эдмондса--Карпа в проекте реализован методом \texttt{find\_max\_flow\_edmonds\_karp}.
+Проверка выполнена на \texttt{data/max\_flow\_parallel\_routes.json}:
+значение максимального потока из источника S в сток T равно 11.
+Найдены увеличивающие пути:
+\begin{enumerate}
+  \item S, A, T; добавка потока 2;
+  \item S, B, T; добавка потока 4;
+  \item S, A, C, T; добавка потока 3;
+  \item S, B, C, T; добавка потока 2.
+\end{enumerate}
+
+\begin{lstlisting}
+def find_max_flow_edmonds_karp(self, source: Any, sink: Any) -> Tuple[Optional[dict], str]:
+    if not self.directed:
+        return None, "Алгоритм максимального потока предназначен только для ориентированных графов."
+    if not self.weighted:
+        return None, "Алгоритм максимального потока требует взвешенный граф: веса ребер задают пропускные способности."
+    if source not in self.adj_list or sink not in self.adj_list:
+        return None, "Источник или сток отсутствует в графе."
+    if source == sink:
+        return None, "Источник и сток должны быть разными вершинами."
+
+    vertices = list(self.adj_list.keys())
+    residual = {v: {} for v in vertices}
+    original_edges = []
+    for u in vertices:
+        for v, capacity in self.adj_list[u].items():
+            if capacity < 0:
+                return None, "Пропускные способности не могут быть отрицательными."
+            if u == v:
+                continue
+            residual[u][v] = residual[u].get(v, 0) + capacity
+            residual[v].setdefault(u, 0)
+            original_edges.append((u, v, capacity))
+
+    def bfs_find_path():
+        parent = {source: None}
+        path_capacity = {source: float('inf')}
+        queue = deque([source])
+        while queue:
+            u = queue.popleft()
+            for v, capacity in residual[u].items():
+                if v not in parent and capacity > 1e-10:
+                    parent[v] = u
+                    path_capacity[v] = min(path_capacity[u], capacity)
+                    if v == sink:
+                        return parent, path_capacity[v]
+                    queue.append(v)
+        return parent, 0
+
+    max_flow = 0
+    augmenting_paths = []
+    while True:
+        parent, path_flow = bfs_find_path()
+        if path_flow == 0:
+            break
+        path = []
+        current = sink
+        while current is not None:
+            path.append(current)
+            current = parent[current]
+        path.reverse()
+        augmenting_paths.append({'path': path, 'flow': path_flow})
+        max_flow += path_flow
+        current = sink
+        while current != source:
+            previous = parent[current]
+            residual[previous][current] -= path_flow
+            residual[current][previous] = residual[current].get(previous, 0) + path_flow
+            current = previous
+
+    edge_flows = []
+    for u, v, capacity in original_edges:
+        flow = capacity - residual[u].get(v, 0)
+        edge_flows.append({'from': u, 'to': v, 'capacity': capacity, 'flow': flow})
+
+    return {'max_flow': max_flow, 'edge_flows': edge_flows, 'augmenting_paths': augmenting_paths}, ""
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{report_assets/images/v_maxflow.png}
+  \caption{Сеть max\_flow\_parallel\_routes, выделены дуги с ненулевым потоком}
+\end{figure}
+
+\textbf{Принцип работы алгоритма.}
+Алгоритм Эдмондса-Карпа является реализацией метода Форда-Фалкерсона с поиском
+увеличивающего пути в остаточной сети при помощи обхода в ширину. На каждой итерации
+увеличивается поток вдоль найденного пути на величину минимальной остаточной
+пропускной способности.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item На основе исходного графа строится остаточная сеть.
+  \item В остаточной сети выполняется поиск пути от источника к стоку.
+  \item Если путь не найден, процесс завершен, найдено максимальное значение потока.
+  \item Если путь найден, вычисляется добавка потока как минимум остаточных емкостей на пути.
+  \item Остаточные емкости прямых и обратных ребер обновляются.
+  \item Итерации повторяются до исчерпания увеличивающих путей.
+\end{enumerate}
+
+\section{Творческое задание 12: визуальный веб-интерфейс}
+
+\textbf{Цель творческого задания} --- показать работу алгоритмов не только в виде текстового вывода, но и
+в интерактивном режиме: с визуализацией графа, подсветкой рёбер и вершин, пошаговым
+воспроизведением и вспомогательными графиками.
+
+\subsection*{12.1 Технологический стек}
+\begin{itemize}
+  \item \textbf{NiceGUI} --- веб-оболочка и компоненты интерфейса.
+  \item \textbf{PyVis + NetworkX} --- отрисовка самого графа как интерактивной схемы.
+  \item \textbf{Matplotlib} --- дополнительные диаграммы (BFS и матрица Флойда--Уоршелла).
+  \item \textbf{Базовый класс Graph} --- единый источник логики: тот же объект используется
+  в консольном и графическом режимах.
+\end{itemize}
+
+\subsection*{12.2 Общая архитектура}
+
+Графический режим реализован в \texttt{ui/gui\_app.py}. Он не дублирует математическую логику,
+а управляет состоянием и вызывает готовые методы класса \texttt{Graph}.
+
+\begin{itemize}
+  \item Центр состояния --- \texttt{GuiState}: текущий граф, имя файла, активные подсветки,
+  журнал, данные для диаграмм и параметры пошагового воспроизведения.
+  \item \texttt{right\_panel()} --- основной экран справа: схема графа, шаги воспроизведения,
+  таблица списка смежности, графики BFS/Floyd.
+  \item \texttt{\_build\_left\_controls()} --- панель действий слева: создание/загрузка графа,
+  CRUD-операции, запуск аналитических задач.
+  \item \texttt{log\_panel()} --- журнал действий пользователя и результатов алгоритмов.
+\end{itemize}
+
+Поток данных организован по последовательной схеме: пользователь задает параметры
+в левой панели, затем вызывается метод класса \texttt{Graph}, после чего формируются
+наборы подсветки и шаги визуализации, обновляется объект состояния \texttt{GuiState}
+и выполняется перерисовка правого блока.
+
+\subsection*{12.3 Визуализация графа}
+
+Модуль \texttt{ui/viz\_helpers.py} отвечает за подготовку визуальных представлений.
+
+\begin{itemize}
+  \item \texttt{graph\_to\_pyvis\_html(...)}:
+  \begin{itemize}
+    \item строит \texttt{NetworkX}-граф из \texttt{Graph};
+    \item вычисляет раскладку вершин;
+    \item применяет стили, подписи, стрелки и веса;
+    \item учитывает выделенные вершины/рёбра.
+  \end{itemize}
+  \item \texttt{graph\_iframe\_markup(...)}:
+  сохраняет HTML и вставляет его в интерфейс через \texttt{iframe}, что даёт интерактивность
+  (масштабирование, перемещение, hover-подсказки).
+  \item \texttt{floyd\_heatmap(...)}:
+  строит тепловую карту матрицы кратчайших расстояний.
+  \item \texttt{bar\_path\_lengths(...)}:
+  строит столбчатую диаграмму расстояний BFS от выбранной вершины.
+\end{itemize}
+
+\subsection*{12.4 Пошаговое воспроизведение алгоритмов}
+
+Для учебной наглядности в GUI есть проигрыватель шагов:
+используются список шагов воспроизведения, индекс текущего шага, элементы управления
+переходом между шагами и периодический таймер интерфейса.
+
+Каждый шаг хранит:
+\begin{itemize}
+  \item \texttt{message} --- пояснение текущего этапа;
+  \item \texttt{nodes} --- какие вершины подсветить;
+  \item \texttt{edges} --- какие рёбра подсветить.
+\end{itemize}
+
+Такой формат используется в задачах 9--18: при запуске соответствующей кнопки формируются
+последовательности шагов и отображаются на схеме без изменения исходного алгоритма.
+
+\begin{lstlisting}
+def _apply_playback_step() -> None:
+    if not state.playback_steps or state.playback_index < 0:
+        state.highlights = []
+        state.highlight_nodes = []
+        _refresh_keep_plots()
+        return
+    step = state.playback_steps[state.playback_index]
+    state.highlights = list(step.get("edges", []))
+    state.highlight_nodes = list(step.get("nodes", []))
+    message = (step.get("message") or "").strip()
+    if message:
+        _append_log(f"[Шаг {state.playback_index + 1}/{len(state.playback_steps)}] {message}")
+    _refresh_keep_plots()
+\end{lstlisting}
+
+\subsection*{12.5 Функциональные группы интерфейса}
+
+\textbf{1) Создание/загрузка графа}
+\begin{itemize}
+  \item выбор одного из 4 типов графа (ориентированный/взвешенный);
+  \item загрузка файлов из \texttt{data/};
+  \item автообновление схемы и сводки.
+\end{itemize}
+
+\textbf{2) CRUD-операции}
+\begin{itemize}
+  \item добавление/удаление вершины;
+  \item добавление/удаление ребра;
+  \item опции автосоздания вершин и замены веса существующего ребра.
+\end{itemize}
+
+\textbf{3) Работа с файлами}
+\begin{itemize}
+  \item сохранение графа в \texttt{json}, \texttt{edge\_list}, \texttt{adj\_list};
+  \item повторная загрузка для проверки сценариев.
+\end{itemize}
+
+\textbf{4) Аналитика и алгоритмы}
+\begin{itemize}
+  \item задачи 8--18 из меню: уникальный сосед, полустепени, сравнение графов,
+  классификация, BFS, MST (Краскал), Дейкстра, Беллман--Форд, Флойд--Уоршелл,
+  максимальный поток;
+  \item вывод текстовых результатов в журнал + графическая подсветка на схеме.
+\end{itemize}
+
+\subsection*{12.6 Структура проекта для GUI}
+
+\begin{itemize}
+  \item \texttt{main.py} --- точка входа; выбор консольного или графического режима.
+  \item \texttt{ui/gui\_app.py} --- страница NiceGUI, состояние, кнопки, обработчики.
+  \item \texttt{ui/viz\_helpers.py} --- рендер схемы (PyVis), диаграммы (Matplotlib), утилиты.
+  \item \texttt{graph/graph.py} --- итоговый класс \texttt{Graph}, собранный из mixin-модулей.
+  \item \texttt{graph/base.py} --- базовые операции с вершинами и рёбрами.
+  \item \texttt{graph/io.py} --- импорт/экспорт графов.
+  \item \texttt{graph/algorithms.py} --- алгоритмы (Краскал, Дейкстра, Беллман--Форд,
+  Флойд, Эдмондс--Карп и др.).
+  \item \texttt{graph/classification.py} --- проверка дерева/леса/другого типа.
+\end{itemize}
+
+\subsection*{12.7 Как всё работает вместе}
+
+Важная особенность решения: интерфейс и алгоритмы разделены.
+GUI-часть не реализует алгоритмы повторно, а только:
+\begin{enumerate}
+  \item получает параметры от пользователя;
+  \item вызывает методы \texttt{Graph};
+  \item превращает результат в удобную визуальную форму (подсветки, шаги, графики, журнал).
+\end{enumerate}
+
+За счёт этого поведение консольного и графического режимов согласовано: при одинаковых входных
+данных ответы совпадают, а GUI добавляет наглядность и пошаговое объяснение результата.
+
+\begin{lstlisting}
+def graph_iframe_markup(
+    graph: Graph,
+    highlight_edges: Optional[Iterable[Tuple[Any, ...]]] = None,
+    highlight_nodes: Optional[Iterable[Any]] = None,
+) -> str:
+    """Пишет HTML на диск и возвращает разметку iframe (тот же origin, что у NiceGUI)."""
+    raw = graph_to_pyvis_html(
+        graph,
+        highlight_edges=highlight_edges,
+        highlight_nodes=highlight_nodes,
+    )
+    PYVIS_STATIC_DIR.mkdir(parents=True, exist_ok=True)
+    PYVIS_HTML_FILE.write_text(raw, encoding="utf-8")
+    ts = int(time.time() * 1000)
+    return (
+        f'<iframe title="graph" src="/pyvis_static/graph.html?_={ts}" '
+        'allowfullscreen="true" '
+        'style="width:100%;height:72vh;max-height:820px;min-height:420px;'
+        'border:0;border-radius:12px;background:#fff8fc;box-shadow:inset 0 0 0 1px rgba(233,30,140,0.12);"></iframe>'
+    )
+\end{lstlisting}
+
+\textbf{Принцип работы подсистемы.}
+Веб-интерфейс использует единый объект состояния, который хранит исходный граф,
+результаты расчетов и параметры визуализации. Каждое действие пользователя приводит
+к вызову алгоритма, обновлению состояния и перерисовке представления.
+
+\textbf{Пошаговая схема выполнения.}
+\begin{enumerate}
+  \item Пользователь задает параметры задачи в панели управления.
+  \item Интерфейс вызывает соответствующий метод класса \texttt{Graph}.
+  \item Результат преобразуется в набор шагов, подсветок и текстовых сообщений.
+  \item Модуль визуализации формирует HTML-представление графа.
+  \item На странице обновляются схема, журнал и дополнительные графические блоки.
+\end{enumerate}
+
+\clearpage
+\begin{center}
+\textbf{\LARGE Заключение}
+\end{center}
+\addcontentsline{toc}{section}{Заключение}
+
+В рамках практики реализована целостная система для работы с графами, включающая
+структуры данных, набор алгоритмов, два пользовательских интерфейса и набор тестовых
+данных для воспроизводимых проверок. Основой решения стал единый класс \texttt{Graph},
+на котором построены как консольный режим, так и веб-интерфейс.
+
+Архитектурно проект разделен на логические слои. Каталог \texttt{graph/} отвечает за
+модель графа, операции над вершинами и ребрами, загрузку/сохранение и алгоритмы
+(Краскал, Дейкстра, Беллман--Форд, Флойд--Уоршелл, Эдмондс--Карп и др.).
+Каталог \texttt{ui/} используется не только для консольного интерфейса, но и для
+графического веб-интерфейса: здесь находятся модули \texttt{console.py},
+\texttt{base.py}, \texttt{crud.py}, \texttt{analysis.py} для CLI и
+\texttt{gui\_app.py}, \texttt{viz\_helpers.py} для визуального режима.
+Каталог \texttt{data/} содержит набор тестовых графов под разные комбинации
+ориентированности, взвешенности и учебных сценариев.
+
+Практический результат работы состоит в том, что одна и та же алгоритмическая база
+доступна в двух формах: в консоли (для быстрого тестирования и пошаговой проверки
+ввода-вывода) и в GUI (для наглядного представления структуры графа, подсветки ответов,
+пошагового воспроизведения и визуальной интерпретации результатов). Такой подход
+исключает расхождение логики между режимами и упрощает сопровождение проекта.
+
+Подготовленный отчет отражает как алгоритмическую часть, так и пользовательскую:
+для каждого раздела приведены примеры на реальных данных проекта, а визуальные
+иллюстрации и результаты вычислений сформированы из текущей кодовой базы, что делает
+проверку решения прозрачной и воспроизводимой.
+
+\end{document}

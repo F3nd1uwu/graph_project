@@ -1,0 +1,64 @@
+{
+  "directed": false,
+  "weighted": false,
+  "vertices": [
+    {
+      "id": "A",
+      "data": {}
+    },
+    {
+      "id": "B",
+      "data": {}
+    },
+    {
+      "id": "C",
+      "data": {}
+    },
+    {
+      "id": "D",
+      "data": {}
+    },
+    {
+      "id": "E",
+      "data": {}
+    },
+    {
+      "id": "F",
+      "data": {}
+    },
+    {
+      "id": "G",
+      "data": {}
+    },
+    {
+      "id": "Z",
+      "data": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "from": "A",
+      "to": "C"
+    },
+    {
+      "from": "B",
+      "to": "D"
+    },
+    {
+      "from": "C",
+      "to": "E"
+    },
+    {
+      "from": "D",
+      "to": "F"
+    },
+    {
+      "from": "E",
+      "to": "G"
+    }
+  ]
+}

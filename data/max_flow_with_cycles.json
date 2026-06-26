@@ -1,0 +1,98 @@
+{
+  "description": "Классический пример сети с циклами, где остаточная сеть использует обратные ребра.",
+  "source": "S",
+  "sink": "T",
+  "expected_max_flow": 23,
+  "directed": true,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "S",
+      "data": {
+        "name": "Источник"
+      }
+    },
+    {
+      "id": "V1",
+      "data": {
+        "name": "Вершина V1"
+      }
+    },
+    {
+      "id": "V2",
+      "data": {
+        "name": "Вершина V2"
+      }
+    },
+    {
+      "id": "V3",
+      "data": {
+        "name": "Вершина V3"
+      }
+    },
+    {
+      "id": "V4",
+      "data": {
+        "name": "Вершина V4"
+      }
+    },
+    {
+      "id": "T",
+      "data": {
+        "name": "Сток"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "S",
+      "to": "V1",
+      "weight": 16
+    },
+    {
+      "from": "S",
+      "to": "V2",
+      "weight": 13
+    },
+    {
+      "from": "V1",
+      "to": "V2",
+      "weight": 10
+    },
+    {
+      "from": "V2",
+      "to": "V1",
+      "weight": 4
+    },
+    {
+      "from": "V1",
+      "to": "V3",
+      "weight": 12
+    },
+    {
+      "from": "V3",
+      "to": "V2",
+      "weight": 9
+    },
+    {
+      "from": "V2",
+      "to": "V4",
+      "weight": 14
+    },
+    {
+      "from": "V4",
+      "to": "V3",
+      "weight": 7
+    },
+    {
+      "from": "V3",
+      "to": "T",
+      "weight": 20
+    },
+    {
+      "from": "V4",
+      "to": "T",
+      "weight": 4
+    }
+  ]
+}

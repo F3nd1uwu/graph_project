@@ -1,0 +1,207 @@
+{
+  "ia10": {
+    "target_vertex": 5,
+    "vertices_with_less_in_degree": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        8,
+        1
+      ]
+    ]
+  },
+  "ia17": {
+    "u": 1,
+    "v": 5,
+    "intermediate_vertices": [
+      3
+    ]
+  },
+  "ib18": {
+    "degrees": {
+      "A": 3,
+      "B": 2,
+      "C": 2,
+      "D": 2,
+      "E": 2,
+      "F": 0,
+      "G": 0,
+      "A1": 2
+    },
+    "odd_vertices": [
+      "A"
+    ],
+    "remaining_vertices": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "A1"
+    ],
+    "remaining_edges": [
+      [
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "E"
+      ]
+    ]
+  },
+  "ii18": {
+    "tree1": "tree",
+    "forest2": "forest",
+    "other3": "other"
+  },
+  "ii35": {
+    "start": "A",
+    "k": 2,
+    "distances": {
+      "A": 0,
+      "B": 1,
+      "C": 1,
+      "D": 2,
+      "E": 2
+    },
+    "reachable_within_k": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ]
+  },
+  "iii": {
+    "mst_edges": [
+      [
+        "E",
+        "F",
+        1.0
+      ],
+      [
+        "A",
+        "C",
+        2.0
+      ],
+      [
+        "C",
+        "D",
+        3.0
+      ],
+      [
+        "A",
+        "B",
+        4.0
+      ],
+      [
+        "D",
+        "E",
+        7.0
+      ]
+    ],
+    "total_weight": 17.0
+  },
+  "iva1": {
+    "source": "S",
+    "target": "T",
+    "distance": 6.0,
+    "path": [
+      "S",
+      "B",
+      "D",
+      "T"
+    ],
+    "checks": {
+      "L=5": false,
+      "L=6": true
+    }
+  },
+  "ivb7": {
+    "start": "A",
+    "N=4": [
+      "D"
+    ],
+    "N=5": [
+      "D"
+    ]
+  },
+  "ivc9": {
+    "target": "E",
+    "N": 3,
+    "selected_vertices": [
+      "D",
+      "E"
+    ],
+    "floyd_message": ""
+  },
+  "v": {
+    "source": "S",
+    "sink": "T",
+    "max_flow": 11,
+    "augmenting_paths": [
+      {
+        "path": [
+          "S",
+          "A",
+          "T"
+        ],
+        "flow": 2
+      },
+      {
+        "path": [
+          "S",
+          "B",
+          "T"
+        ],
+        "flow": 4
+      },
+      {
+        "path": [
+          "S",
+          "A",
+          "C",
+          "T"
+        ],
+        "flow": 3
+      },
+      {
+        "path": [
+          "S",
+          "B",
+          "C",
+          "T"
+        ],
+        "flow": 2
+      }
+    ]
+  }
+}

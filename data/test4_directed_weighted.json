@@ -1,0 +1,116 @@
+{
+  "directed": true,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "S",
+      "data": {
+        "name": "Источник",
+        "level": 0
+      }
+    },
+    {
+      "id": "A",
+      "data": {
+        "name": "Узел A",
+        "level": 1
+      }
+    },
+    {
+      "id": "B",
+      "data": {
+        "name": "Узел B",
+        "level": 1
+      }
+    },
+    {
+      "id": "C",
+      "data": {
+        "name": "Узел C",
+        "level": 2
+      }
+    },
+    {
+      "id": "D",
+      "data": {
+        "name": "Узел D",
+        "level": 2
+      }
+    },
+    {
+      "id": "T",
+      "data": {
+        "name": "Сток",
+        "level": 3
+      }
+    },
+    {
+      "id": "I1",
+      "data": {
+        "name": "Изолят1",
+        "level": -1
+      }
+    },
+    {
+      "id": "I2",
+      "data": {
+        "name": "Изолят2",
+        "level": -1
+      }
+    },
+    {
+      "id": "L",
+      "data": {
+        "name": "Петля",
+        "level": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "S",
+      "to": "A",
+      "weight": 5
+    },
+    {
+      "from": "S",
+      "to": "B",
+      "weight": 3
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "weight": 2
+    },
+    {
+      "from": "A",
+      "to": "D",
+      "weight": 4
+    },
+    {
+      "from": "B",
+      "to": "D",
+      "weight": 1
+    },
+    {
+      "from": "C",
+      "to": "T",
+      "weight": 6
+    },
+    {
+      "from": "D",
+      "to": "T",
+      "weight": 2
+    },
+    {
+      "from": "C",
+      "to": "A",
+      "weight": 1
+    },
+    {
+      "from": "L",
+      "to": "L",
+      "weight": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+\xpg@aux {}{russian}
+\contentsline {section}{Введение}{2}{section*.1}%
+\contentsline {section}{\numberline {1}Минимальные требования для класса Graph}{3}{section.1}%
+\contentsline {section}{\numberline {2}Список смежности Ia, вариант 18}{6}{section.2}%
+\contentsline {section}{\numberline {3}Список смежности Ia, вариант 10}{8}{section.3}%
+\contentsline {section}{\numberline {4}Список смежности Iб, вариант 17}{10}{section.4}%
+\contentsline {section}{\numberline {5}Обходы графа II, вариант 18}{13}{section.5}%
+\contentsline {section}{\numberline {6}Обходы графа II, вариант 35}{16}{section.6}%
+\contentsline {section}{\numberline {7}Каркас III, вариант К (алгоритм Краскала)}{18}{section.7}%
+\contentsline {section}{\numberline {8}Веса IVa, вариант 1}{21}{section.8}%
+\contentsline {section}{\numberline {9}Веса IVb, вариант 7}{24}{section.9}%
+\contentsline {section}{\numberline {10}Веса IVc, вариант 9}{26}{section.10}%
+\contentsline {section}{\numberline {11}Максимальный поток V}{28}{section.11}%
+\contentsline {section}{\numberline {12}Творческое задание 12: визуальный веб-интерфейс}{31}{section.12}%
+\contentsline {section}{Заключение}{36}{Item.77}%

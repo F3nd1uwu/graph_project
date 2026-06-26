@@ -1,0 +1,104 @@
+{
+  "directed": false,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "City1",
+      "data": {
+        "name": "Москва",
+        "population": 12600000
+      }
+    },
+    {
+      "id": "City2",
+      "data": {
+        "name": "Питер",
+        "population": 5400000
+      }
+    },
+    {
+      "id": "City3",
+      "data": {
+        "name": "Новосибирск",
+        "population": 1600000
+      }
+    },
+    {
+      "id": "City4",
+      "data": {
+        "name": "Екатеринбург",
+        "population": 1500000
+      }
+    },
+    {
+      "id": "City5",
+      "data": {
+        "name": "Казань",
+        "population": 1250000
+      }
+    },
+    {
+      "id": "City6",
+      "data": {
+        "name": "Владивосток",
+        "population": 600000
+      }
+    },
+    {
+      "id": "City7",
+      "data": {
+        "name": "Изолированный",
+        "population": 100000
+      }
+    },
+    {
+      "id": "LoopCity",
+      "data": {
+        "name": "Город-петля",
+        "population": 50000
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "City1",
+      "to": "City2",
+      "weight": 650
+    },
+    {
+      "from": "City1",
+      "to": "City3",
+      "weight": 3200
+    },
+    {
+      "from": "City1",
+      "to": "City4",
+      "weight": 1800
+    },
+    {
+      "from": "City2",
+      "to": "City5",
+      "weight": 1500
+    },
+    {
+      "from": "City3",
+      "to": "City4",
+      "weight": 1500
+    },
+    {
+      "from": "City3",
+      "to": "City6",
+      "weight": 4000
+    },
+    {
+      "from": "City4",
+      "to": "City5",
+      "weight": 800
+    },
+    {
+      "from": "LoopCity",
+      "to": "LoopCity",
+      "weight": 0
+    }
+  ]
+}

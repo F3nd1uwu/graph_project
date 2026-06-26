@@ -1,0 +1,77 @@
+{
+  "description": "Граф с несколькими параллельными маршрутами от источника к стоку.",
+  "source": "S",
+  "sink": "T",
+  "expected_max_flow": 11,
+  "directed": true,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "S",
+      "data": {
+        "name": "Источник"
+      }
+    },
+    {
+      "id": "A",
+      "data": {
+        "name": "Верхний маршрут"
+      }
+    },
+    {
+      "id": "B",
+      "data": {
+        "name": "Нижний маршрут"
+      }
+    },
+    {
+      "id": "C",
+      "data": {
+        "name": "Общий промежуточный узел"
+      }
+    },
+    {
+      "id": "T",
+      "data": {
+        "name": "Сток"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "S",
+      "to": "A",
+      "weight": 5
+    },
+    {
+      "from": "S",
+      "to": "B",
+      "weight": 6
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "weight": 4
+    },
+    {
+      "from": "A",
+      "to": "T",
+      "weight": 2
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "weight": 3
+    },
+    {
+      "from": "B",
+      "to": "T",
+      "weight": 4
+    },
+    {
+      "from": "C",
+      "to": "T",
+      "weight": 7
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+directed weighted
+# source target weight
+S A 5
+S B 3
+A C 2
+A D 4
+B D 1
+C T 6
+D T 2
+C A 1
+L L 0

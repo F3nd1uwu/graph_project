@@ -1,0 +1,51 @@
+{
+  "description": "Простой потоковый граф: максимальный поток ограничен узким ребром A -> B.",
+  "source": "S",
+  "sink": "T",
+  "expected_max_flow": 3,
+  "directed": true,
+  "weighted": true,
+  "vertices": [
+    {
+      "id": "S",
+      "data": {
+        "name": "Источник"
+      }
+    },
+    {
+      "id": "A",
+      "data": {
+        "name": "Промежуточная вершина A"
+      }
+    },
+    {
+      "id": "B",
+      "data": {
+        "name": "Промежуточная вершина B"
+      }
+    },
+    {
+      "id": "T",
+      "data": {
+        "name": "Сток"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "S",
+      "to": "A",
+      "weight": 5
+    },
+    {
+      "from": "A",
+      "to": "B",
+      "weight": 3
+    },
+    {
+      "from": "B",
+      "to": "T",
+      "weight": 4
+    }
+  ]
+}

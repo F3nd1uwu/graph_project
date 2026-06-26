@@ -1,0 +1,40 @@
+{
+  "directed": false,
+  "weighted": false,
+  "vertices": [
+    {
+      "id": "1",
+      "data": {}
+    },
+    {
+      "id": "2",
+      "data": {}
+    },
+    {
+      "id": "3",
+      "data": {}
+    },
+    {
+      "id": "4",
+      "data": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "1",
+      "to": "2"
+    },
+    {
+      "from": "1",
+      "to": "3"
+    },
+    {
+      "from": "2",
+      "to": "3"
+    },
+    {
+      "from": "3",
+      "to": "4"
+    }
+  ]
+}
